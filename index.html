@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портфолио фотографа</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #ffffff;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e5e5;
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #1a1a1a;
+      font-weight: 700;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 15px;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    main { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 56px 0; border-bottom: 1px solid #eeeeee; }
+    section:last-of-type { border-bottom: none; }
+
+    h1 { font-size: 36px; margin-bottom: 12px; }
+    h2 { font-size: 26px; margin-bottom: 20px; }
+
+    .hero p { max-width: 600px; color: #444444; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .about-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 320px;
+      display: block;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    form {
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      font: inherit;
+    }
+    button {
+      align-self: flex-start;
+      padding: 10px 22px;
+      background: #1a1a1a;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .form-status { font-size: 14px; min-height: 20px; }
+
+    footer {
+      border-top: 1px solid #e5e5e5;
+      padding: 28px 20px;
+      margin-top: 24px;
+    }
+    .footer-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .footer-contacts, .socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    footer a { color: #1a1a1a; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .socials a { display: inline-flex; align-items: center; }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .gallery img { height: 240px; }
+      h1 { font-size: 28px; }
+    }
+    @media (max-width: 480px) {
+      .gallery { grid-template-columns: 1fr; }
+      .nav-wrap { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="logo" href="#home" aria-label="Главная">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 6L9.5 3.5H14.5L16 6" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span>Фотограф</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="#home">Главная</a>
+        <a href="#about">Обо мне</a>
+        <a href="#portfolio">Мои работы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h1>Фотограф</h1>
+      <p>Живые кадры с ваших путешествий!</p>
+    </section>
+
+    <section id="about">
+      <h2>Обо мне</h2>
+      <div class="about-grid">
+        <img src="портфолио.jpg" alt="Фотография автора портфолио">
+        <p>
+          Я снимаю моменты, которые хочется пересматривать!
+          Мне важны живые эмоции, естественные цвета и аккуратная композиция без лишней постановки.
+          Открыта к частным съёмкам, прогулкам и небольшим проектам —
+          напишите, если хотите сохранить важные кадры!
+        </p>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <h2>Мои работы</h2>
+      <div class="gallery">
+        <img src="photo_2026-12-19_23-36-24.jpg">
+        <img src="photo_2026-12-19_23-12-13.jpg">
+        <img src="photo_2026-12-19_23-42-29.jpg">
+      </div>
+    </section>
+
+    <section id="contacts">
+      <h2>Контакты</h2>
+      <form id="contact-form" novalidate>
+        <label>
+          Имя
+          <input type="text" name="name" required placeholder="Ваше имя">
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required placeholder="name@example.com">
+        </label>
+        <label>
+          Сообщение
+          <textarea name="message" rows="4" required placeholder="Расскажите о задаче"></textarea>
+        </label>
+        <button type="submit">Отправить</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      <div>© 2026 Портфолио фотографа</div>
+      <div class="footer-contacts">
+        <a href="tel:+79638610233">+7 (963) 861-02-33</a>
+        <a href="mailto:rihwalinn@yandex.ru">rihwalinn@yandex.ru</a>
+      </div>
+      <div class="socials">
+        <a href="https://t.me/rihwalinn" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.5 3.5L2.8 10.7c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23 5c.3-1.2-.5-1.8-1.5-1.5z"/>
+          </svg>
+        </a>
+        <a href="https://vk.com/loseuveng" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.8 18.5h1.2s.4 0 .6-.2c.2-.2.2-.6.2-.6s0-1.8.8-2.1c.8-.3 1.8 1.8 2.9 2.5.8.6 1.4.4 1.4.4h2.9s1.5-.1.8-1.3c-.1-.1-.4-.9-2-2.4-1.7-1.6-1.5-1.3.6-4.1 1.3-1.7 1.8-2.7 1.6-3.2-.1-.4-1-.3-1-.3h-3.2s-.2 0-.4.1c-.2.1-.3.3-.3.3s-.5 1.3-1.2 2.4c-1.4 2.3-1.9 2.4-2.1 2.3-.5-.3-.4-1.3-.4-2 0-2.2.3-3.1-.7-3.4-.3-.1-.6-.1-1.5-.1-1.2 0-2.2 0-2.8.3-.4.2-.7.6-.5.6.2 0 .6.1.9.4.3.4.3 1.4.3 1.4s.2 2.9-.4 3.2c-.4.2-1-.2-2.2-2.4-.6-1.1-1.1-2.3-1.1-2.3s-.1-.2-.3-.4c-.2-.1-.5-.2-.5-.2H3.6s-.5 0-.7.2c-.2.2 0 .6 0 .6s2.3 5.3 4.8 7.9c2.3 2.4 5.1 2.2 5.1 2.2z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const statusEl = document.getElementById('form-status');
+    const emailInput = form.elements.email;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if (!email.includes('@')) {
+        statusEl.textContent = 'Введите корректный email (должен содержать @).';
+        emailInput.focus();
+        return;
+      }
+      statusEl.textContent = 'Сообщение отправлено.';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
